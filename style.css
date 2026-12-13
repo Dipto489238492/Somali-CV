@@ -670,33 +670,27 @@ body.is-view-mode .photo-placeholder span {
 /* =========================================
    8. LIVE EDITING VISUAL CUES (EDIT MODE)
    ========================================= */
-body.edit-mode .editable {
-  border-radius: 3px;
-  transition: outline 0.15s ease, background-color 0.15s ease;
-}
-
-body.edit-mode .editable:hover {
-  outline: 1px dashed rgba(37, 99, 235, 0.55);
-  outline-offset: 2px;
-}
-
-body.edit-mode .editable:focus {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
-  background-color: rgba(59, 130, 246, 0.08);
-}
-
 body.edit-mode .name-banner .editable:hover,
-body.edit-mode .summary-card .editable:hover,
-body.edit-mode .date-pill.editable:hover {
+body.edit-mode .summary-card .editable:hover {
   outline-color: rgba(255, 255, 255, 0.7);
 }
 
 body.edit-mode .name-banner .editable:focus,
-body.edit-mode .summary-card .editable:focus,
-body.edit-mode .date-pill.editable:focus {
+body.edit-mode .summary-card .editable:focus {
   outline-color: #93c5fd;
   background-color: rgba(255, 255, 255, 0.14);
+}
+
+body.edit-mode .date-pill.editable:hover {
+  outline: 1px dashed #3b82f6;
+  outline-offset: 2px;
+}
+
+body.edit-mode .date-pill.editable:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  background-color: var(--navy-dark);
+  color: var(--white);
 }
 
 /* =========================================
@@ -748,8 +742,15 @@ body.edit-mode .date-pill.editable:focus {
     cursor: default;
   }
 
-  .editable {
+    .editable:not(.date-pill) {
     outline: none !important;
     background: transparent !important;
   }
+
+  .date-pill.editable {
+    outline: none !important;
+    background-color: var(--navy) !important;
+    color: var(--white) !important;
+  }
+
 }
