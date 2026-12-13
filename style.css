@@ -1,0 +1,590 @@
+/* =========================================
+   1. DESIGN TOKENS & RESET
+   ========================================= */
+:root {
+  --navy: #1b4366;
+  --navy-dark: #14334f;
+  --navy-accent: #8aa8c7;
+  --sidebar-bg: rgba(240, 243, 247, 0.84);
+  --photo-fill: #dce8f5;
+  --photo-border: #93adc6;
+  --text-dark: #111827;
+  --text-body: #1f2937;
+  --text-muted: #4b5563;
+  --white: #ffffff;
+  --page-w: 210mm;
+  --page-h: 297mm;
+  --photo-zoom: 1;
+  --photo-pos-y: 50%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #d8dfe8;
+  color: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================
+   2. FLOATING EDITOR TOOLBAR (SCREEN ONLY)
+   ========================================= */
+.editor-toolbar {
+  position: sticky;
+  top: 12px;
+  z-index: 100;
+  max-width: 960px;
+  margin: 14px auto 0;
+  padding: 10px 16px;
+  background: rgba(20, 32, 46, 0.94);
+  backdrop-filter: blur(10px);
+  color: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+
+.photo-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: #e2e8f0;
+}
+
+.photo-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.photo-controls input[type="range"] {
+  width: 64px;
+  accent-color: #60a5fa;
+  cursor: pointer;
+}
+
+/* =========================================
+   3. A4 PAGE CANVAS
+   ========================================= */
+.cv-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 20px 16px 40px;
+  overflow-x: auto;
+}
+
+.cv-page {
+  position: relative;
+  width: var(--page-w);
+  min-width: var(--page-w);
+  height: var(--page-h);
+  background: var(--white);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.22);
+  display: grid;
+  grid-template-columns: 71mm 1fr;
+  overflow: hidden;
+}
+
+/* Subtle Geometric Background SVG */
+.bg-pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* =========================================
+   4. LEFT SIDEBAR
+   ========================================= */
+.sidebar {
+  position: relative;
+  z-index: 1;
+  background: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-right: 1px solid rgba(27, 67, 102, 0.06);
+}
+
+/* Circular Photo Area */
+.photo-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 7.5mm 0 6mm;
+}
+
+.photo-ring {
+  position: relative;
+  width: 45mm;
+  height: 45mm;
+  border-radius: 50%;
+  border: 3.5px solid var(--photo-border);
+  background: var(--photo-fill);
+  box-shadow: 0 4px 14px rgba(27, 67, 102, 0.14);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.photo-ring:hover {
+  border-color: var(--navy);
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--photo-pos-y);
+  transform: scale(var(--photo-zoom));
+  transform-origin: center center;
+  display: block;
+}
+
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--navy);
+  text-align: center;
+  user-select: none;
+}
+
+.photo-placeholder svg {
+  width: 38px;
+  height: 38px;
+  opacity: 0.72;
+}
+
+.photo-placeholder span {
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* Dark Navy Name Banner (Flush Left, Rounded Right) */
+.name-banner {
+  background: var(--navy);
+  color: var(--white);
+  margin-right: 3.5mm;
+  padding: 5.5mm 5.5mm 5.5mm 6.5mm;
+  border-radius: 0 11px 11px 0;
+  box-shadow: 0 4px 12px rgba(27, 67, 102, 0.16);
+}
+
+.name-banner h1 {
+  font-size: 18.5pt;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.4px;
+  color: var(--white);
+  margin-bottom: 2.2mm;
+}
+
+.name-banner .job-title {
+  font-size: 9.8pt;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.15px;
+}
+
+/* Sidebar Lower Body */
+.sidebar-body {
+  padding: 6mm 6mm 6mm 6.5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 6mm;
+}
+
+/* Contact List */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+}
+
+.contact-item {
+  display: grid;
+  grid-template-columns: 15px 1fr;
+  align-items: start;
+  gap: 8px;
+  font-size: 8.6pt;
+  line-height: 1.4;
+  color: var(--text-dark);
+}
+
+.contact-item .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  margin-top: 1.5px;
+}
+
+.contact-item .icon svg {
+  width: 13.5px;
+  height: 13.5px;
+}
+
+/* =========================================
+   5. SHARED SECTION HEADINGS & BULLETS
+   ========================================= */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: var(--navy);
+  padding-bottom: 2mm;
+  margin-bottom: 3.2mm;
+  border-bottom: 1.6px solid var(--navy);
+  letter-spacing: 0.15px;
+}
+
+.section-heading .heading-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+}
+
+.section-heading .heading-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6mm;
+}
+
+.bullet-list li {
+  position: relative;
+  padding-left: 11px;
+  font-size: 8.55pt;
+  line-height: 1.38;
+  color: var(--text-body);
+}
+
+.bullet-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5.5px;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background-color: var(--navy);
+}
+
+.side-section .bullet-list {
+  gap: 2mm;
+}
+
+.side-section .bullet-list li {
+  font-size: 8.75pt;
+  color: var(--text-dark);
+}
+
+/* =========================================
+   6. RIGHT MAIN CONTENT
+   ========================================= */
+.main-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 6.5mm 0 6mm 6.5mm;
+}
+
+/* Dark Navy Summary Card (Rounded Left, Flush Right) */
+.summary-card {
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 11px 0 0 11px;
+  padding: 5.2mm 7mm 5.5mm 6.5mm;
+  box-shadow: 0 4px 14px rgba(27, 67, 102, 0.16);
+}
+
+.summary-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: var(--white);
+  padding-bottom: 2mm;
+  margin-bottom: 3mm;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.summary-heading .heading-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.summary-heading .heading-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.summary-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+
+.summary-list li {
+  position: relative;
+  padding-left: 11px;
+  font-size: 8.7pt;
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.summary-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5.8px;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background-color: var(--white);
+}
+
+/* Work Experience & Education Container */
+.main-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 5mm;
+  padding: 5.5mm 7mm 0 0;
+}
+
+.content-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry {
+  margin-bottom: 3.8mm;
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 1.8mm;
+}
+
+.entry-titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.entry-titles h3 {
+  font-size: 9.7pt;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-dark);
+}
+
+.entry-sub {
+  font-size: 8.65pt;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 1px;
+  line-height: 1.3;
+}
+
+/* Navy Pill Date Badges */
+.date-pill {
+  flex-shrink: 0;
+  display: inline-block;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 7.6pt;
+  font-weight: 600;
+  line-height: 1;
+  padding: 4.5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  letter-spacing: 0.15px;
+  margin-top: 1px;
+}
+
+/* =========================================
+   7. LIVE EDITING VISUAL CUES (SCREEN ONLY)
+   ========================================= */
+body.edit-mode .editable {
+  border-radius: 3px;
+  transition: outline 0.15s ease, background-color 0.15s ease;
+}
+
+body.edit-mode .editable:hover {
+  outline: 1px dashed rgba(37, 99, 235, 0.55);
+  outline-offset: 2px;
+}
+
+body.edit-mode .editable:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  background-color: rgba(59, 130, 246, 0.08);
+}
+
+body.edit-mode .name-banner .editable:hover,
+body.edit-mode .summary-card .editable:hover,
+body.edit-mode .date-pill.editable:hover {
+  outline-color: rgba(255, 255, 255, 0.7);
+}
+
+body.edit-mode .name-banner .editable:focus,
+body.edit-mode .summary-card .editable:focus,
+body.edit-mode .date-pill.editable:focus {
+  outline-color: #93c5fd;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* =========================================
+   8. STRICT ONE-PAGE A4 PRINT RULES
+   ========================================= */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: var(--page-w);
+    height: var(--page-h);
+    margin: 0;
+    padding: 0;
+    background: var(--white) !important;
+    overflow: hidden;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .cv-wrapper {
+    padding: 0;
+    margin: 0;
+    display: block;
+    overflow: visible;
+  }
+
+  .cv-page {
+    width: var(--page-w);
+    height: var(--page-h);
+    margin: 0;
+    box-shadow: none;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+
+  .photo-ring {
+    cursor: default;
+  }
+
+  .editable {
+    outline: none !important;
+    background: transparent !important;
+  }
+}
