@@ -16,6 +16,7 @@
   --page-h: 297mm;
   --photo-zoom: 1;
   --photo-pos-y: 50%;
+  --cv-scale: 1;
 }
 
 *,
@@ -42,15 +43,16 @@ body {
 }
 
 /* =========================================
-   2. FLOATING EDITOR TOOLBAR (SCREEN ONLY)
+   2. VIEW-ONLY BAR & EDITOR TOOLBAR
    ========================================= */
+.view-bar,
 .editor-toolbar {
   position: sticky;
-  top: 12px;
+  top: 10px;
   z-index: 100;
-  max-width: 960px;
-  margin: 14px auto 0;
-  padding: 10px 16px;
+  width: min(960px, calc(100% - 20px));
+  margin: 12px auto 0;
+  padding: 10px 14px;
   background: rgba(20, 32, 46, 0.94);
   backdrop-filter: blur(10px);
   color: var(--white);
@@ -63,30 +65,47 @@ body {
   gap: 10px;
 }
 
+.view-bar {
+  width: min(794px, calc(100% - 20px));
+}
+
+.view-brand {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+  letter-spacing: 0.2px;
+}
+
 .toolbar-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 11px;
   border-radius: 8px;
   border: 1px solid transparent;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
+  transition: background 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
   user-select: none;
 }
 
 .btn:active {
   transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .btn-primary {
@@ -96,6 +115,19 @@ body {
 
 .btn-primary:hover {
   background: #1d4ed8;
+}
+
+.btn-save {
+  background: #059669;
+  color: var(--white);
+}
+
+.btn-save:hover {
+  background: #047857;
+}
+
+.btn-save.has-unsaved {
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.55);
 }
 
 .btn-secondary {
@@ -119,14 +151,23 @@ body {
   color: var(--white);
 }
 
+.btn-ghost-dark {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.btn-ghost-dark:hover {
+  background: #e2e8f0;
+}
+
 .photo-controls {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 4px 10px;
+  gap: 8px;
+  padding: 4px 9px;
   background: rgba(255, 255, 255, 0.08);
   border-radius: 8px;
-  font-size: 11.5px;
+  font-size: 11px;
   color: #e2e8f0;
 }
 
@@ -137,31 +178,129 @@ body {
 }
 
 .photo-controls input[type="range"] {
-  width: 64px;
+  width: 58px;
   accent-color: #60a5fa;
   cursor: pointer;
 }
 
 /* =========================================
-   3. A4 PAGE CANVAS
+   3. TOAST & PIN MODAL
+   ========================================= */
+.status-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+  white-space: nowrap;
+}
+
+.status-toast.success {
+  background: #065f46;
+}
+
+.status-toast.error {
+  background: #991b1b;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+}
+
+.modal-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.modal-card p {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.modal-card input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 3px;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.modal-card input[type="password"]:focus {
+  border-color: var(--navy);
+}
+
+.modal-error {
+  color: #dc2626 !important;
+  font-weight: 600;
+  margin-bottom: 12px !important;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* =========================================
+   4. A4 PAGE CANVAS & MOBILE AUTO-SCALE
    ========================================= */
 .cv-wrapper {
   display: flex;
   justify-content: center;
-  padding: 20px 16px 40px;
-  overflow-x: auto;
+  padding: 18px 10px 42px;
+  overflow-x: hidden;
+}
+
+.cv-scale-box {
+  position: relative;
+  width: var(--page-w);
+  height: var(--page-h);
 }
 
 .cv-page {
   position: relative;
   width: var(--page-w);
-  min-width: var(--page-w);
   height: var(--page-h);
   background: var(--white);
   box-shadow: 0 18px 45px rgba(15, 23, 42, 0.22);
   display: grid;
   grid-template-columns: 71mm 1fr;
   overflow: hidden;
+  transform: scale(var(--cv-scale));
+  transform-origin: top left;
 }
 
 /* Subtle Geometric Background SVG */
@@ -175,7 +314,7 @@ body {
 }
 
 /* =========================================
-   4. LEFT SIDEBAR
+   5. LEFT SIDEBAR
    ========================================= */
 .sidebar {
   position: relative;
@@ -187,7 +326,6 @@ body {
   border-right: 1px solid rgba(27, 67, 102, 0.06);
 }
 
-/* Circular Photo Area */
 .photo-section {
   display: flex;
   justify-content: center;
@@ -208,11 +346,19 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
-.photo-ring:hover {
+body.is-view-mode .photo-ring {
+  cursor: default;
+}
+
+body.is-edit-page .photo-ring:hover {
   border-color: var(--navy);
+}
+
+body.is-view-mode .photo-placeholder span {
+  display: none;
 }
 
 .profile-photo {
@@ -248,7 +394,6 @@ body {
   letter-spacing: 0.3px;
 }
 
-/* Dark Navy Name Banner (Flush Left, Rounded Right) */
 .name-banner {
   background: var(--navy);
   color: var(--white);
@@ -274,7 +419,6 @@ body {
   letter-spacing: 0.15px;
 }
 
-/* Sidebar Lower Body */
 .sidebar-body {
   padding: 6mm 6mm 6mm 6.5mm;
   display: flex;
@@ -282,7 +426,6 @@ body {
   gap: 6mm;
 }
 
-/* Contact List */
 .contact-list {
   display: flex;
   flex-direction: column;
@@ -313,7 +456,7 @@ body {
 }
 
 /* =========================================
-   5. SHARED SECTION HEADINGS & BULLETS
+   6. SHARED SECTION HEADINGS & BULLETS
    ========================================= */
 .section-heading {
   display: flex;
@@ -376,7 +519,7 @@ body {
 }
 
 /* =========================================
-   6. RIGHT MAIN CONTENT
+   7. RIGHT MAIN CONTENT
    ========================================= */
 .main-content {
   position: relative;
@@ -386,7 +529,6 @@ body {
   padding: 6.5mm 0 6mm 6.5mm;
 }
 
-/* Dark Navy Summary Card (Rounded Left, Flush Right) */
 .summary-card {
   background: var(--navy);
   color: var(--white);
@@ -443,7 +585,6 @@ body {
   background-color: var(--white);
 }
 
-/* Work Experience & Education Container */
 .main-sections {
   display: flex;
   flex-direction: column;
@@ -492,7 +633,6 @@ body {
   line-height: 1.3;
 }
 
-/* Navy Pill Date Badges */
 .date-pill {
   flex-shrink: 0;
   display: inline-block;
@@ -509,7 +649,7 @@ body {
 }
 
 /* =========================================
-   7. LIVE EDITING VISUAL CUES (SCREEN ONLY)
+   8. LIVE EDITING VISUAL CUES (EDIT MODE)
    ========================================= */
 body.edit-mode .editable {
   border-radius: 3px;
@@ -541,7 +681,7 @@ body.edit-mode .date-pill.editable:focus {
 }
 
 /* =========================================
-   8. STRICT ONE-PAGE A4 PRINT RULES
+   9. STRICT ONE-PAGE A4 PRINT RULES
    ========================================= */
 @page {
   size: A4 portrait;
@@ -570,11 +710,17 @@ body.edit-mode .date-pill.editable:focus {
     overflow: visible;
   }
 
+  .cv-scale-box {
+    width: var(--page-w) !important;
+    height: var(--page-h) !important;
+  }
+
   .cv-page {
     width: var(--page-w);
     height: var(--page-h);
     margin: 0;
     box-shadow: none;
+    transform: none !important;
     page-break-after: avoid;
     page-break-inside: avoid;
   }
