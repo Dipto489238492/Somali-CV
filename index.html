@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Somali Ghosh (DMLT) — CV</title>
+
+  <!-- Clean Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Modular Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating Editor Toolbar (Automatically hidden when printing to PDF) -->
+  <div class="editor-toolbar no-print" id="editorToolbar">
+    <div class="toolbar-group">
+      <button type="button" id="toggleEditBtn" class="btn btn-secondary" title="Click any text on the CV to edit">
+        ✏️ Edit Mode: <span id="editStateLabel">ON</span>
+      </button>
+
+      <label for="photoInput" class="btn btn-secondary" title="Upload circular profile photo">
+        📷 Upload Photo
+      </label>
+      <input type="file" id="photoInput" accept="image/*" hidden />
+
+      <div class="photo-controls" id="photoControls">
+        <label>
+          Zoom
+          <input type="range" id="photoZoom" min="1" max="2.2" step="0.05" value="1" />
+        </label>
+        <label>
+          Move Y
+          <input type="range" id="photoPosY" min="0" max="100" step="1" value="50" />
+        </label>
+      </div>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="swapSectionsBtn" class="btn btn-secondary" title="Swap Work Experience and Education order">
+        ⇅ Swap Exp / Edu
+      </button>
+      <button type="button" id="resetBtn" class="btn btn-ghost" title="Restore original saved text">
+        ↺ Reset
+      </button>
+      <button type="button" id="printBtn" class="btn btn-primary">
+        🖨️ Print / Save A4 PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- A4 Printable Sheet (210mm x 297mm) -->
+  <main class="cv-wrapper">
+    <article class="cv-page" id="cvPage">
+
+      <!-- Subtle Smooth Geometric Background Pattern -->
+      <svg class="bg-pattern" viewBox="0 0 794 1123" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="bgSoftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f8fafc" />
+            <stop offset="50%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#f1f5f9" />
+          </linearGradient>
+          <linearGradient id="facetA" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1b4366" stop-opacity="0.045" />
+            <stop offset="100%" stop-color="#8aa8c7" stop-opacity="0.01" />
+          </linearGradient>
+          <linearGradient id="facetB" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1b4366" stop-opacity="0.035" />
+            <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+        <rect width="794" height="1123" fill="url(#bgSoftGrad)" />
+        <polygon points="0,0 320,0 180,280 0,210" fill="url(#facetA)" />
+        <polygon points="794,180 560,360 794,540" fill="url(#facetB)" />
+        <polygon points="260,720 794,860 794,1123 360,1123" fill="url(#facetA)" />
+        <polygon points="0,840 240,1010 0,1123" fill="url(#facetB)" />
+        <circle cx="740" cy="1080" r="160" fill="#1b4366" fill-opacity="0.025" />
+      </svg>
+
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+
+        <!-- Circular Photo Frame (Click directly to upload photo) -->
+        <div class="photo-section">
+          <div class="photo-ring" id="photoTrigger" title="Click to add or change photo">
+            <img id="profilePhoto" class="profile-photo hidden" alt="Somali Ghosh" />
+            <div class="photo-placeholder" id="photoPlaceholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="8.5" r="4" />
+                <path d="M4.5 20c1.4-3.8 4.4-5.5 7.5-5.5s6.1 1.7 7.5 5.5" stroke-linecap="round" />
+              </svg>
+              <span>Add Photo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark Navy Name Banner -->
+        <header class="name-banner">
+          <h1 class="editable" contenteditable="true" data-key="fullName">
+            SOMALI GHOSH<br />(DMLT)
+          </h1>
+          <p class="job-title editable" contenteditable="true" data-key="jobTitle">
+            Medical Laboratory Technologist
+          </p>
+        </header>
+
+        <!-- Sidebar Body -->
+        <div class="sidebar-body">
+
+          <!-- Contact Info -->
+          <section class="contact-list" aria-label="Contact Information">
+            <div class="contact-item">
+              <span class="icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+                </svg>
+              </span>
+              <span class="editable" contenteditable="true" data-key="phone">7318870339</span>
+            </div>
+
+            <div class="contact-item">
+              <span class="icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+              </span>
+              <span class="editable" contenteditable="true" data-key="email">somalighosh192@gmail.com</span>
+            </div>
+
+            <div class="contact-item">
+              <span class="icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+                </svg>
+              </span>
+              <span class="editable" contenteditable="true" data-key="dob">Date of Birth: 27/08/1999</span>
+            </div>
+
+            <div class="contact-item">
+              <span class="icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/>
+                </svg>
+              </span>
+              <span class="editable" contenteditable="true" data-key="address">
+                Vill: Olipur, PO: Olipur Nayanagar, Dist: Hooghly, Pin: 712301, West Bengal
+              </span>
+            </div>
+          </section>
+
+          <!-- Skills -->
+          <section class="side-section">
+            <h2 class="section-heading">
+              <span class="heading-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 19h18v2H3v-2zm2-7h3v6H5v-6zm5-4h3v10h-3V8zm5-4h3v14h-3V4z"/>
+                </svg>
+              </span>
+              <span>Skills</span>
+            </h2>
+            <ul class="bullet-list editable" contenteditable="true" data-key="skillsList">
+              <li>Diagnostic Testing &amp; Analysis</li>
+              <li>Medical Lab Technology (DMLT)</li>
+              <li>ERBA EM200 &amp; EM300</li>
+              <li>Beckman Coulter AU480</li>
+              <li>Access 2 &amp; Cobas e411</li>
+              <li>Quality Control &amp; Calibration</li>
+              <li>Hematology &amp; Biochemistry</li>
+              <li>Serology &amp; Clinical Pathology</li>
+              <li>Microscopy &amp; Phlebotomy</li>
+              <li>Computer &amp; Data Management</li>
+            </ul>
+          </section>
+
+          <!-- Languages -->
+          <section class="side-section">
+            <h2 class="section-heading no-icon">
+              <span>Languages</span>
+            </h2>
+            <ul class="bullet-list editable" contenteditable="true" data-key="languagesList">
+              <li>Bengali (Native)</li>
+              <li>English (Fluent)</li>
+              <li>Hindi (Conversational)</li>
+            </ul>
+          </section>
+
+        </div>
+      </aside>
+
+      <!-- RIGHT MAIN CONTENT -->
+      <section class="main-content">
+
+        <!-- Dark Navy Summary Card -->
+        <div class="summary-card">
+          <h2 class="summary-heading">
+            <span class="heading-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9zm0 2c-4.42 0-8 2.02-8 4.5V20h16v-1.5c0-2.48-3.58-4.5-8-4.5z"/>
+              </svg>
+            </span>
+            <span>Summary</span>
+          </h2>
+          <ul class="summary-list editable" contenteditable="true" data-key="summaryList">
+            <li>Highly skilled Medical Laboratory Technician (DMLT) certified by the State Medical Faculty of West Bengal, with deep expertise in clinical laboratory procedures, sample analysis, and quality control.</li>
+            <li>Expert in handling advanced diagnostic instruments: ERBA EM200, EM300, Beckman Coulter AU480, Access 2, and Cobas e411.</li>
+            <li>Experienced at Meditech Healthcare and Burdwan Scan Centre Pvt. Ltd. (NABL Accredited), delivering high-precision diagnostic reports for superior patient care.</li>
+          </ul>
+        </div>
+
+        <!-- Swappable Main Sections Container -->
+        <div class="main-sections" id="mainSections">
+
+          <!-- Work Experience Section -->
+          <section class="content-section" id="experienceSection">
+            <h2 class="section-heading">
+              <span class="heading-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M10 4h4a2 2 0 012 2v1h4a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2h4V6a2 2 0 012-2zm0 3h4V6h-4v1z"/>
+                </svg>
+              </span>
+              <span>Work Experience</span>
+            </h2>
+
+            <!-- Experience 1 -->
+            <div class="entry">
+              <div class="entry-header">
+                <div class="entry-titles">
+                  <h3 class="editable" contenteditable="true" data-key="exp1Org">Meditech Healthcare</h3>
+                  <p class="entry-sub editable" contenteditable="true" data-key="exp1Role">
+                    Laboratory Technologist | Hooghly, West Bengal
+                  </p>
+                </div>
+                <span class="date-pill editable" contenteditable="true" data-key="exp1Date">
+                  [Joining Date] – Present
+                </span>
+              </div>
+              <ul class="bullet-list editable" contenteditable="true" data-key="exp1Bullets">
+                <li>Operating and maintaining advanced diagnostic instruments: ERBA EM200, EM300, Beckman Coulter AU480, Access 2, and Cobas e411.</li>
+                <li>Conducting routine and specialized clinical chemistry, hematology, serology, and urine analysis.</li>
+                <li>Managing daily internal quality control (IQC), instrument calibration, and report validation.</li>
+                <li>Preparing precise diagnostic reports ensuring adherence to clinical accuracy standards.</li>
+                <li>Ensuring compliance with laboratory safety protocols, sterilization, and waste management.</li>
+              </ul>
+            </div>
+
+            <!-- Experience 2 -->
+            <div class="entry">
+              <div class="entry-header">
+                <div class="entry-titles">
+                  <h3 class="editable" contenteditable="true" data-key="exp2Org">Burdwan Scan Centre Pvt. Ltd. (NABL Accredited)</h3>
+                  <p class="entry-sub editable" contenteditable="true" data-key="exp2Role">
+                    Intern — Medical Laboratory Technology
+                  </p>
+                </div>
+                <span class="date-pill editable" contenteditable="true" data-key="exp2Date">
+                  DMLT Internship
+                </span>
+              </div>
+              <ul class="bullet-list editable" contenteditable="true" data-key="exp2Bullets">
+                <li>Worked as a lab intern handling sample collection, labeling, centrifugation, and processing.</li>
+                <li>Gained extensive hands-on exposure to diagnostic workflows and automated biochemistry analyzers.</li>
+                <li>Assisted in quality assurance protocols and daily laboratory reporting.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Education Section -->
+          <section class="content-section" id="educationSection">
+            <h2 class="section-heading">
+              <span class="heading-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V16c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.82L12 16l-7-3.82z"/>
+                </svg>
+              </span>
+              <span>Education</span>
+            </h2>
+
+            <!-- Education 1 -->
+            <div class="entry">
+              <div class="entry-header">
+                <div class="entry-titles">
+                  <h3 class="editable" contenteditable="true" data-key="edu1Title">Diploma in Medical Laboratory Technology (DMLT)</h3>
+                  <p class="entry-sub editable" contenteditable="true" data-key="edu1Inst">Burdwan Scan Centre</p>
+                </div>
+                <span class="date-pill editable" contenteditable="true" data-key="edu1Date">State Medical Faculty of WB</span>
+              </div>
+              <ul class="bullet-list editable" contenteditable="true" data-key="edu1Bullets">
+                <li>Passed under State Medical Faculty of West Bengal with 68% (1st year) and 78% (2nd year).</li>
+                <li>Comprehensive hands-on training in clinical biochemistry, pathology, microbiology, and automated analyzers.</li>
+              </ul>
+            </div>
+
+            <!-- Education 2 -->
+            <div class="entry">
+              <div class="entry-header">
+                <div class="entry-titles">
+                  <h3 class="editable" contenteditable="true" data-key="edu2Title">Higher Secondary (10+2)</h3>
+                  <p class="entry-sub editable" contenteditable="true" data-key="edu2Inst">Bhanderhati BM Institution</p>
+                </div>
+                <span class="date-pill editable" contenteditable="true" data-key="edu2Date">Passed 2017</span>
+              </div>
+              <ul class="bullet-list editable" contenteditable="true" data-key="edu2Bullets">
+                <li>Passed with 65% (English, Bengali, Chemistry, Physics, Biology) under West Bengal Council of Higher Secondary Education (WBCHSE).</li>
+              </ul>
+            </div>
+
+            <!-- Education 3 -->
+            <div class="entry">
+              <div class="entry-header">
+                <div class="entry-titles">
+                  <h3 class="editable" contenteditable="true" data-key="edu3Title">Secondary Examination (10th)</h3>
+                  <p class="entry-sub editable" contenteditable="true" data-key="edu3Inst">Bhanderhati Balika Bani Mandir</p>
+                </div>
+                <span class="date-pill editable" contenteditable="true" data-key="edu3Date">Passed 2015</span>
+              </div>
+              <ul class="bullet-list editable" contenteditable="true" data-key="edu3Bullets">
+                <li>Passed with 76% under West Bengal Board of Secondary Education (WBBSE).</li>
+              </ul>
+            </div>
+          </section>
+
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- Modular Script -->
+  <script src="app.js"></script>
+</body>
+</html>
