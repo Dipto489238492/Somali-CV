@@ -13,12 +13,20 @@
 </head>
 <body class="is-view-mode">
 
-  <!-- Minimal Bar for View-Only Visitors (Hidden in Edit Mode & Print) -->
+    <!-- Minimal Bar for View-Only Visitors -->
   <div class="view-bar no-print" id="viewBar">
     <span class="view-brand">Somali Ghosh (DMLT) — Curriculum Vitae</span>
-    <button type="button" id="viewPrintBtn" class="btn btn-primary">
-      🖨️ Download / Print A4 PDF
-    </button>
+    <div class="view-actions">
+      <button type="button" id="unlockEditBtn" class="btn btn-subtle-edit" title="Owner Edit (PIN required)" aria-label="Unlock Edit Mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 018 0v4" />
+        </svg>
+      </button>
+      <button type="button" id="viewPrintBtn" class="btn btn-primary">
+        🖨️ Download / Print A4 PDF
+      </button>
+    </div>
   </div>
 
   <!-- Full Editor Toolbar (Shown only at ?mode=edit, Hidden on Print) -->
@@ -61,17 +69,20 @@
       <button type="button" id="resetBtn" class="btn btn-ghost" title="Reset to default template text">
         ↺ Reset
       </button>
+            <button type="button" id="exitEditBtn" class="btn btn-ghost" title="Return to View-Only mode">
+        👁️ View
+      </button>
     </div>
   </div>
 
   <!-- Status Toast Notification -->
   <div class="status-toast no-print hidden" id="statusToast" role="status" aria-live="polite"></div>
 
-  <!-- PIN Confirmation Modal (Edit Mode Save) -->
+    <!-- PIN Confirmation Modal (Unlock & Save) -->
   <div class="modal-backdrop no-print hidden" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
     <div class="modal-card">
       <h3 id="pinModalTitle">Enter Secret PIN to Save</h3>
-      <p>Your text edits, photo, and layout will be updated on the live view-only CV link.</p>
+      <p id="pinModalDesc">Enter your secret PIN to unlock edit mode.</p>
       <form id="pinForm">
         <input
           type="password"
